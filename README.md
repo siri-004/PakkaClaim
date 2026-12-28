@@ -20,7 +20,11 @@ PakkaClaim is a no-code multi-document verification and statutory interest calcu
 > - **Synthetic data only:** All 80 test documents in `cases/` are visibly marked **`SAMPLE`**. No real Aadhaar, PAN, GSTIN, bank account, or personal records are included.
 
 ### Demo Video
-- File included in repo: [`submission/PakkaClaim_demo.mp4`](submission/PakkaClaim_demo.mp4) (1080p, 2m 55s, 4.78 MB, narrated walkthrough generated from real BharatGen Playground runs and exported JSON outputs).
+[![PakkaClaim Demo Video](https://img.youtube.com/vi/ijN3kBkkp7I/maxresdefault.jpg)](https://youtu.be/ijN3kBkkp7I)
+
+Watch the 2:55 walkthrough: https://youtu.be/ijN3kBkkp7I
+
+*(Also included directly in repo: [`submission/PakkaClaim_demo.mp4`](submission/PakkaClaim_demo.mp4) — 1080p, 4.78 MB, narrated walkthrough generated from real BharatGen Playground runs and exported JSON outputs.)*
 
 ---
 
