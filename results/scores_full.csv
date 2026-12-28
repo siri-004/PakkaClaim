@@ -1,0 +1,21 @@
+case_id,status,expected,actual,decision_ok,pg_expected,pg_actual,exp_interest,act_interest,calc_ok,reason
+C01,RUN,READY_TO_CLAIM,READY_TO_CLAIM,True,approve,approve,2884.03,2884.03,True,
+C02,RUN,READY_TO_CLAIM,FIX_DOCUMENTS,False,approve,refer,3585.24,,False,r1f09ai: Fields 2: payment_terms was not found on the page.
+C03,RUN,READY_TO_CLAIM,FIX_DOCUMENTS,False,approve,refer,2165.24,21652.42,False,"r3m06af: [R3 FIX_DOCUMENTS] po_amount vs invoice_total diff <= 1 is 900,000, not at most 1."
+C04,RUN,READY_TO_CLAIM,FIX_DOCUMENTS,False,approve,refer,2165.24,21652.42,False,r1f20at: Fields 4: written_objection was not found on the page.
+C05,RUN,READY_TO_CLAIM,FIX_DOCUMENTS,False,approve,refer,2884.03,28840.27,False,"r3m06af: [R3 FIX_DOCUMENTS] po_amount vs invoice_total diff <= 1 is 900,000, not at most 1."
+C06,RUN,NOT_ELIGIBLE,FIX_DOCUMENTS,False,reject,reject,,28840.27,,r1f20at: Fields 4: written_objection was not found on the page.
+C07,RUN,NOT_ELIGIBLE,FIX_DOCUMENTS,False,reject,reject,,28840.27,,r1f20at: Fields 4: written_objection was not found on the page.
+C08,NOT_RUN,NOT_ELIGIBLE,,,reject,,,,,
+C09,NOT_RUN,NOT_ELIGIBLE,,,reject,,,,,
+C10,NOT_RUN,NOT_ELIGIBLE,,,reject,,,,,
+C11,NOT_RUN,FIX_DOCUMENTS,,,refer,,,,,
+C12,NOT_RUN,FIX_DOCUMENTS,,,refer,,,,,
+C13,NOT_RUN,FIX_DOCUMENTS,,,refer,,,,,
+C14,NOT_RUN,FIX_DOCUMENTS,,,refer,,,,,
+C15,NOT_RUN,FIX_DOCUMENTS,,,refer,,,,,
+C16,NOT_RUN,HUMAN_REVIEW,,,refer,,,,,
+C17,NOT_RUN,HUMAN_REVIEW,,,refer,,,,,
+C18,NOT_RUN,HUMAN_REVIEW,,,refer,,,,,
+C19,NOT_RUN,HUMAN_REVIEW,,,refer,,,,,
+C20,NOT_RUN,HUMAN_REVIEW,,,refer,,,,,

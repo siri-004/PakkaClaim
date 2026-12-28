@@ -1,0 +1,280 @@
+{
+  "workflow": "PakkaClaim_v2_rule1",
+  "ranAt": "2026-12-27T12:21:32.725Z",
+  "decision": {
+    "outcome": {
+      "status": "approve",
+      "title": "Passes every check",
+      "summary": "All 23 checks passed."
+    },
+    "rules": [
+      {
+        "id": "r1f01aa",
+        "label": "Fields 1: supplier_name was read",
+        "status": "pass",
+        "detail": "Fields 1: supplier_name was read: Aarav Precision Components Pvt Ltd."
+      },
+      {
+        "id": "r1f02ab",
+        "label": "Fields 1: enterprise_type was read",
+        "status": "pass",
+        "detail": "Fields 1: enterprise_type was read: Micro."
+      },
+      {
+        "id": "r1f03ac",
+        "label": "Fields 1: major_activity was read",
+        "status": "pass",
+        "detail": "Fields 1: major_activity was read: Manufacturing."
+      },
+      {
+        "id": "r1f04ad",
+        "label": "Fields 1: registration_date was read",
+        "status": "pass",
+        "detail": "Fields 1: registration_date was read: 15/06/2024."
+      },
+      {
+        "id": "r1f05ae",
+        "label": "Fields 2: po_number was read",
+        "status": "pass",
+        "detail": "Fields 2: po_number was read: PO20260101."
+      },
+      {
+        "id": "r1f06af",
+        "label": "Fields 2: buyer_name was read",
+        "status": "pass",
+        "detail": "Fields 2: buyer_name was read: Bharat Industrial Systems Ltd."
+      },
+      {
+        "id": "r1f07ag",
+        "label": "Fields 2: supplier_name was read",
+        "status": "pass",
+        "detail": "Fields 2: supplier_name was read: Aarav Precision Components Pvt Ltd."
+      },
+      {
+        "id": "r1f08ah",
+        "label": "Fields 2: po_amount was read",
+        "status": "pass",
+        "detail": "Fields 2: po_amount was read: 100,000."
+      },
+      {
+        "id": "r1f09ai",
+        "label": "Fields 2: payment_terms was read",
+        "status": "pass",
+        "detail": "Fields 2: payment_terms was read: 30."
+      },
+      {
+        "id": "r1f10aj",
+        "label": "Fields 3: invoice_number was read",
+        "status": "pass",
+        "detail": "Fields 3: invoice_number was read: INV20260101."
+      },
+      {
+        "id": "r1f11ak",
+        "label": "Fields 3: po_number was read",
+        "status": "pass",
+        "detail": "Fields 3: po_number was read: PO20260101."
+      },
+      {
+        "id": "r1f12al",
+        "label": "Fields 3: buyer_name was read",
+        "status": "pass",
+        "detail": "Fields 3: buyer_name was read: Bharat Industrial Systems Ltd."
+      },
+      {
+        "id": "r1f13am",
+        "label": "Fields 3: supplier_name was read",
+        "status": "pass",
+        "detail": "Fields 3: supplier_name was read: Aarav Precision Components Pvt Ltd."
+      },
+      {
+        "id": "r1f14an",
+        "label": "Fields 3: invoice_date was read",
+        "status": "pass",
+        "detail": "Fields 3: invoice_date was read: 28/09/2026."
+      },
+      {
+        "id": "r1f15ao",
+        "label": "Fields 3: invoice_total was read",
+        "status": "pass",
+        "detail": "Fields 3: invoice_total was read: 100,000."
+      },
+      {
+        "id": "r1f16ap",
+        "label": "Fields 3: amount_paid was read",
+        "status": "pass",
+        "detail": "Fields 3: amount_paid was read: 0."
+      },
+      {
+        "id": "r1f17aq",
+        "label": "Fields 4: po_number was read",
+        "status": "pass",
+        "detail": "Fields 4: po_number was read: PO20260101."
+      },
+      {
+        "id": "r1f18ar",
+        "label": "Fields 4: delivery_date was read",
+        "status": "pass",
+        "detail": "Fields 4: delivery_date was read: 01/10/2026."
+      },
+      {
+        "id": "r1f19as",
+        "label": "Fields 4: receiver_signed was read",
+        "status": "pass",
+        "detail": "Fields 4: receiver_signed was read: true."
+      },
+      {
+        "id": "r1f20at",
+        "label": "Fields 4: written_objection was read",
+        "status": "pass",
+        "detail": "Fields 4: written_objection was read: No objection."
+      },
+      {
+        "id": "r1f21au",
+        "label": "Fields 3: amount_paid is at least 0",
+        "status": "pass",
+        "detail": "Fields 3: amount_paid is 0, at least 0."
+      },
+      {
+        "id": "r1f22av",
+        "label": "[R1 FIX_DOCUMENTS] receiver_signed is Yes is at least 1",
+        "status": "pass",
+        "detail": "[R1 FIX_DOCUMENTS] receiver_signed is Yes is 1, at least 1."
+      },
+      {
+        "id": "r1f23aw",
+        "label": "probe_f4_days_since_reg is at least 0",
+        "status": "pass",
+        "detail": "probe_f4_days_since_reg is 838, at least 0."
+      }
+    ],
+    "figures": [
+      {
+        "label": "[R1 FIX_DOCUMENTS] receiver_signed is Yes",
+        "value": "1"
+      },
+      {
+        "label": "probe_f4_days_since_reg",
+        "value": "838"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "id": "z69asfh",
+      "title": "Udyam certificate",
+      "type": "document",
+      "status": "done",
+      "facts": {},
+      "text": "",
+      "note": "Not verified: the model was not asked what kind of document this is.",
+      "error": null
+    },
+    {
+      "id": "b0joxmx",
+      "title": "Fields 1",
+      "type": "extract",
+      "status": "done",
+      "facts": {
+        "supplier_name": "Aarav Precision Components Pvt Ltd",
+        "enterprise_type": "Micro",
+        "major_activity": "Manufacturing",
+        "registration_date": "15/06/2024"
+      },
+      "text": "{\"supplier_name\": \"Aarav Precision Components Pvt Ltd\", \"enterprise_type\": \"Micro\", \"major_activity\": \"Manufacturing\", \"registration_date\": \"15/06/2024\"}",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "if24434",
+      "title": "Purchase order",
+      "type": "document",
+      "status": "done",
+      "facts": {},
+      "text": "",
+      "note": "Not verified: the model was not asked what kind of document this is.",
+      "error": null
+    },
+    {
+      "id": "r55qcc6",
+      "title": "Invoice",
+      "type": "document",
+      "status": "done",
+      "facts": {},
+      "text": "",
+      "note": "Not verified: the model was not asked what kind of document this is.",
+      "error": null
+    },
+    {
+      "id": "qemstfl",
+      "title": "Delivery note",
+      "type": "document",
+      "status": "done",
+      "facts": {},
+      "text": "",
+      "note": "Not verified: the model was not asked what kind of document this is.",
+      "error": null
+    },
+    {
+      "id": "wi75twm",
+      "title": "Fields 2",
+      "type": "extract",
+      "status": "done",
+      "facts": {
+        "po_number": "PO20260101",
+        "buyer_name": "Bharat Industrial Systems Ltd",
+        "supplier_name": "Aarav Precision Components Pvt Ltd",
+        "po_amount": 100000,
+        "payment_terms": "30"
+      },
+      "text": "```json\n{\n  \"po_number\": \"PO-2026-0101\",\n  \"buyer_name\": \"Bharat Industrial Systems Ltd\",\n  \"supplier_name\": \"Aarav Precision Components Pvt Ltd\",\n  \"po_amount\": 100000.0,\n  \"payment_terms\": 30\n}\n```",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "zru5n2v",
+      "title": "Fields 3",
+      "type": "extract",
+      "status": "done",
+      "facts": {
+        "invoice_number": "INV20260101",
+        "po_number": "PO20260101",
+        "buyer_name": "Bharat Industrial Systems Ltd",
+        "supplier_name": "Aarav Precision Components Pvt Ltd",
+        "invoice_date": "28/09/2026",
+        "invoice_total": 100000,
+        "amount_paid": 0
+      },
+      "text": "```json\n{\n  \"invoice_number\": \"INV-2026-0101\",\n  \"po_number\": \"PO-2026-0101\",\n  \"buyer_name\": \"Bharat Industrial Systems Ltd\",\n  \"supplier_name\": \"Aarav Precision Components Pvt Ltd\",\n  \"invoice_date\": \"28/09/2026\",\n  \"invoice_total\": 100000,\n  \"amount_paid\": 0\n}\n```",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "f4deliv",
+      "title": "Fields 4",
+      "type": "extract",
+      "status": "done",
+      "facts": {
+        "po_number": "PO20260101",
+        "delivery_date": "01/10/2026",
+        "receiver_signed": true,
+        "written_objection": "No objection"
+      },
+      "text": "```json\n{\n  \"po_number\": \"PO20260101\",\n  \"delivery_date\": \"01/10/2026\",\n  \"receiver_signed\": true,\n  \"written_objection\": \"No objection\"\n}\n```",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "u1fovbf",
+      "title": "R1_FIX_DOCUMENTS",
+      "type": "check",
+      "status": "done",
+      "facts": {
+        "r1_signed_ok": 1,
+        "probe_f4_days_since_reg": 838
+      },
+      "text": "",
+      "note": null,
+      "error": null
+    }
+  ]
+}

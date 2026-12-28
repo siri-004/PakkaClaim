@@ -1,0 +1,38 @@
+{
+  "decision": "READY_TO_CLAIM",
+  "reason": "All documents are valid and eligible. The Udyam certificate confirms a Micro enterprise with a Manufacturing activity. The Purchase Order and Invoice match exactly (PO-2026-0005, ₹1,00,000.00). The Delivery Note confirms delivery on 01 Oct 2026 with no objection. The payment terms are 30 days, and the due date (01 Nov 2026) is after the as-of date (2026-12-28).",
+  "credit_days": 30,
+  "due_date": "2026-11-01",
+  "days_overdue": 61,
+  "total_interest": 0.0,
+  "fields": {
+    "Udyam": {
+      "supplier_name": "Aarav Precision Components Pvt Ltd",
+      "enterprise_type": "Micro",
+      "major_activity": "Manufacturing",
+      "registration_date": "2024-06-15"
+    },
+    "PO": {
+      "po_number": "PO-2026-0005",
+      "buyer_name": "Bharat Industrial Systems Ltd",
+      "supplier_name": "Aarav Precision Components Pvt Ltd",
+      "po_amount": 100000.0,
+      "payment_terms": 30
+    },
+    "Invoice": {
+      "invoice_number": "INV-2026-0005",
+      "po_number": "PO-2026-0005",
+      "buyer_name": "Bharat Industrial Systems Ltd",
+      "supplier_name": "Aarav Precision Components Pvt Ltd",
+      "invoice_date": "2026-09-28",
+      "invoice_total": 100000.0,
+      "amount_paid": 0.0
+    },
+    "Delivery Note": {
+      "po_number": "PO-2026-0005",
+      "delivery_date": "2026-10-01",
+      "receiver_signed": "Yes",
+      "written_objection": "No objection"
+    }
+  }
+}

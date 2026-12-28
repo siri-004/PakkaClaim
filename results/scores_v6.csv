@@ -1,0 +1,21 @@
+case_id,status,expected,actual,decision_ok,pg_expected,pg_actual,exp_interest,act_interest,calc_ok,reason
+C01,RUN,READY_TO_CLAIM,READY_TO_CLAIM,True,approve,approve,2884.03,2884.03,True,
+C02,RUN,READY_TO_CLAIM,READY_TO_CLAIM,True,approve,approve,3585.24,3585.24,True,
+C03,RUN,READY_TO_CLAIM,READY_TO_CLAIM,True,approve,approve,2165.24,2165.24,True,
+C04,RUN,READY_TO_CLAIM,READY_TO_CLAIM,True,approve,approve,2165.24,2165.24,True,
+C05,RUN,READY_TO_CLAIM,READY_TO_CLAIM,True,approve,approve,2884.03,2884.03,True,
+C06,RUN,NOT_ELIGIBLE,NOT_ELIGIBLE,True,reject,reject,,2884.03,,"r2n01aa: Fields 1: enterprise_type is Medium, which is the value it must not be."
+C07,RUN,NOT_ELIGIBLE,NOT_ELIGIBLE,True,reject,reject,,2884.03,,"r2n02ab: Fields 1: major_activity is Trading, which is the value it must not be."
+C08,RUN,NOT_ELIGIBLE,NOT_ELIGIBLE,True,reject,reject,,2884.03,,"r2n03ac: [R2 NOT_ELIGIBLE] registered on or before invoice_date is -7, not at least 0."
+C09,RUN,NOT_ELIGIBLE,NOT_ELIGIBLE,True,reject,reject,,2884.03,,"r2n01aa: Fields 1: enterprise_type is Medium, which is the value it must not be."
+C10,RUN,NOT_ELIGIBLE,NOT_ELIGIBLE,True,reject,reject,,2884.03,,"r2n02ab: Fields 1: major_activity is Trading, which is the value it must not be."
+C11,RUN,FIX_DOCUMENTS,FIX_DOCUMENTS,True,refer,refer,,,,r1f18ar: Fields 4: delivery_date was not found on the page.
+C12,RUN,FIX_DOCUMENTS,FIX_DOCUMENTS,True,refer,refer,,2884.03,,"r1f22av: [R1 FIX_DOCUMENTS] receiver_signed is Yes is 0, not at least 1."
+C13,RUN,FIX_DOCUMENTS,FIX_DOCUMENTS,True,refer,refer,,2884.03,,r3m05ae: Fields 2: po_number is PO20260013 but Fields 4: po_number is PO20269999.
+C14,RUN,FIX_DOCUMENTS,FIX_DOCUMENTS,True,refer,refer,,2884.03,,"r3m03ac: Fields 2: buyer_name (Bharat Industrial Systems Ltd) and Fields 3: buyer_name (Meridian Retail Corp) are 0% alike, below the 85% needed."
+C15,RUN,FIX_DOCUMENTS,FIX_DOCUMENTS,True,refer,refer,,3028.23,,"r3m06af: [R3 FIX_DOCUMENTS] po_amount vs invoice_total diff <= 1 is 5,000, not at most 1."
+C16,RUN,HUMAN_REVIEW,HUMAN_REVIEW,True,refer,refer,,2884.03,,"r4h03ac: Fields 4: written_objection is 3 shafts damaged on arrival; goods rejected, not No objection."
+C17,RUN,HUMAN_REVIEW,HUMAN_REVIEW,True,refer,refer,,2884.03,,"r4h04ad: Fields 3: amount_paid is 25,000, not at most 0."
+C18,RUN,HUMAN_REVIEW,HUMAN_REVIEW,True,refer,refer,,2884.03,,"r4h04ad: Fields 3: amount_paid is 100,000, not at most 0."
+C19,RUN,HUMAN_REVIEW,HUMAN_REVIEW,True,refer,refer,,0.0,,"r4h05ae: [R4 HUMAN_REVIEW] overdue >= 1 day (due < 2026-12-28) is -7, not at least 1."
+C20,RUN,HUMAN_REVIEW,HUMAN_REVIEW,True,refer,refer,,0.0,,"r4h06af: [R4 HUMAN_REVIEW] due date >= 2026-10-07 (overdue <= 82 days) is 88, not at most 82."

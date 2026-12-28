@@ -1,0 +1,274 @@
+{
+  "id": "nclpanv",
+  "name": "PakkaClaim_v1_probe.json",
+  "blocks": [
+    {
+      "id": "z69asfh",
+      "title": "Udyam certificate",
+      "after": [],
+      "type": "document",
+      "expected": "",
+      "verify": false,
+      "onMismatch": "stop",
+      "sample": null,
+      "fileName": "C01_udyam.png"
+    },
+    {
+      "id": "b0joxmx",
+      "title": "Fields 1",
+      "after": [
+        "z69asfh"
+      ],
+      "type": "extract",
+      "doc": "z69asfh",
+      "pages": {
+        "mode": "first",
+        "list": ""
+      },
+      "fields": [
+        {
+          "key": "supplier_name",
+          "kind": "str",
+          "hint": "Exact Name of Enterprise"
+        },
+        {
+          "key": "enterprise_type",
+          "kind": "str",
+          "hint": "Type of Enterprise (Micro, Small, or Medium if printed; leave empty if unreadable)"
+        },
+        {
+          "key": "major_activity",
+          "kind": "str",
+          "hint": "Major Activity (Manufacturing, Services, or Trading if printed; leave empty if unreadable)"
+        },
+        {
+          "key": "registration_date",
+          "kind": "date",
+          "hint": "Date of Udyam Registration (leave empty if absent or unreadable)"
+        }
+      ],
+      "when": null
+    },
+    {
+      "id": "if24434",
+      "title": "Purchase order",
+      "after": [],
+      "type": "document",
+      "expected": "",
+      "verify": false,
+      "onMismatch": "stop",
+      "sample": null,
+      "fileName": "C01_po.png"
+    },
+    {
+      "id": "r55qcc6",
+      "title": "Invoice",
+      "after": [],
+      "type": "document",
+      "expected": "",
+      "verify": false,
+      "onMismatch": "stop",
+      "sample": null,
+      "fileName": "C01_invoice.png"
+    },
+    {
+      "id": "qemstfl",
+      "title": "Delivery note",
+      "after": [],
+      "type": "document",
+      "expected": "",
+      "verify": false,
+      "onMismatch": "stop",
+      "sample": null,
+      "fileName": "C01_delivery_note.png"
+    },
+    {
+      "id": "wi75twm",
+      "type": "extract",
+      "title": "Fields 2",
+      "doc": "if24434",
+      "pages": {
+        "mode": "first",
+        "list": ""
+      },
+      "fields": [
+        {
+          "key": "po_number",
+          "kind": "code",
+          "hint": "PO Number"
+        },
+        {
+          "key": "buyer_name",
+          "kind": "str",
+          "hint": "Buyer / Issued By company name"
+        },
+        {
+          "key": "supplier_name",
+          "kind": "str",
+          "hint": "Supplier / Vendor company name"
+        },
+        {
+          "key": "po_amount",
+          "kind": "money",
+          "hint": "Total PO Amount"
+        },
+        {
+          "key": "payment_terms",
+          "kind": "str",
+          "hint": "Normalize \"30 days\"/\"Net 30\" to integer (e.g. 30); keep \"Not agreed\"; empty if unclear"
+        }
+      ],
+      "when": null,
+      "after": [
+        "if24434"
+      ]
+    },
+    {
+      "id": "zru5n2v",
+      "type": "extract",
+      "title": "Fields 3",
+      "doc": "r55qcc6",
+      "pages": {
+        "mode": "first",
+        "list": ""
+      },
+      "fields": [
+        {
+          "key": "invoice_number",
+          "kind": "code",
+          "hint": "Invoice Number"
+        },
+        {
+          "key": "po_number",
+          "kind": "code",
+          "hint": "PO Reference Number"
+        },
+        {
+          "key": "buyer_name",
+          "kind": "str",
+          "hint": "Buyer / Bill To company name"
+        },
+        {
+          "key": "supplier_name",
+          "kind": "str",
+          "hint": "Supplier / Seller company name"
+        },
+        {
+          "key": "invoice_date",
+          "kind": "date",
+          "hint": "Invoice Date"
+        },
+        {
+          "key": "invoice_total",
+          "kind": "money",
+          "hint": "Final Invoice Total"
+        },
+        {
+          "key": "amount_paid",
+          "kind": "money",
+          "hint": "Amount Paid (0 if zero/none paid; leave empty if not printed or unreadable)"
+        }
+      ],
+      "when": null,
+      "after": [
+        "r55qcc6"
+      ]
+    },
+    {
+      "id": "74ywzss",
+      "type": "extract",
+      "title": "Fields 4",
+      "doc": "qemstfl",
+      "pages": {
+        "mode": "first",
+        "list": ""
+      },
+      "fields": [
+        {
+          "key": "po_number",
+          "kind": "code",
+          "hint": "PO Number"
+        },
+        {
+          "key": "delivery_date",
+          "kind": "date",
+          "hint": "Delivery Date"
+        },
+        {
+          "key": "receiver_signed",
+          "kind": "bool",
+          "hint": "Yes if signed (incl. हाँ), No if unsigned (incl. नहीं); empty if unclear"
+        },
+        {
+          "key": "written_objection",
+          "kind": "str",
+          "hint": "Output \"No objection\" if the document explicitly says None / Nil / कोई आपत्ति नहीं. Keep any real objection text verbatim. Leave empty only if absent or unreadable."
+        }
+      ],
+      "when": null,
+      "after": [
+        "qemstfl"
+      ]
+    },
+    {
+      "id": "u1fovbf",
+      "type": "check",
+      "title": "Checks 1",
+      "rules": [
+        {
+          "id": "r0rnbj5",
+          "field": "b0joxmx.supplier_name",
+          "op": "present",
+          "value": "",
+          "value2": "",
+          "other": "",
+          "severity": "fail"
+        },
+        {
+          "id": "lf3ncx4",
+          "field": "",
+          "op": "at_most",
+          "value": "1",
+          "value2": "",
+          "other": "",
+          "severity": "flag",
+          "calc": "abs(wi75twm.po_amount - zru5n2v.invoice_total)",
+          "label": "test_math",
+          "key": "test_math"
+        },
+        {
+          "id": "ukqkmsm",
+          "field": "",
+          "op": "at_least",
+          "value": "0",
+          "value2": "",
+          "other": "",
+          "severity": "flag",
+          "calc": "zru5n2v.invoice_date - b0joxmx.registration_date",
+          "label": "test_date",
+          "key": "test_date"
+        },
+        {
+          "id": "o2m0dp2",
+          "field": "",
+          "op": "at_most",
+          "value": "",
+          "value2": "",
+          "other": "",
+          "severity": "fail",
+          "calc": "min(1, 2) + if(1, 2, 3)",
+          "label": "test_fn",
+          "key": "test_fn"
+        }
+      ],
+      "when": null,
+      "after": [
+        "b0joxmx",
+        "wi75twm",
+        "zru5n2v",
+        "74ywzss"
+      ]
+    }
+  ],
+  "version": 2
+}

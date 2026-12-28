@@ -1,0 +1,274 @@
+{
+  "id": "pkrul1v",
+  "name": "PakkaClaim_v2_rule1",
+  "blocks": [
+    {
+      "id": "z69asfh",
+      "title": "Udyam certificate",
+      "after": [],
+      "type": "document",
+      "expected": "",
+      "verify": false,
+      "onMismatch": "stop",
+      "sample": null,
+      "fileName": "C01_udyam.png"
+    },
+    {
+      "id": "b0joxmx",
+      "title": "Fields 1",
+      "after": [
+        "z69asfh"
+      ],
+      "type": "extract",
+      "doc": "z69asfh",
+      "pages": {
+        "mode": "first",
+        "list": ""
+      },
+      "fields": [
+        {
+          "key": "supplier_name",
+          "kind": "str",
+          "hint": "Exact Name of Enterprise"
+        },
+        {
+          "key": "enterprise_type",
+          "kind": "str",
+          "hint": "Type of Enterprise (Micro, Small, or Medium if printed; leave empty if unreadable)"
+        },
+        {
+          "key": "major_activity",
+          "kind": "str",
+          "hint": "Major Activity (Manufacturing, Services, or Trading if printed; leave empty if unreadable)"
+        },
+        {
+          "key": "registration_date",
+          "kind": "date",
+          "hint": "Date of Udyam Registration (leave empty if absent or unreadable)"
+        }
+      ],
+      "when": null
+    },
+    {
+      "id": "if24434",
+      "title": "Purchase order",
+      "after": [],
+      "type": "document",
+      "expected": "",
+      "verify": false,
+      "onMismatch": "stop",
+      "sample": null,
+      "fileName": "C01_po.png"
+    },
+    {
+      "id": "r55qcc6",
+      "title": "Invoice",
+      "after": [],
+      "type": "document",
+      "expected": "",
+      "verify": false,
+      "onMismatch": "stop",
+      "sample": null,
+      "fileName": "C01_invoice.png"
+    },
+    {
+      "id": "qemstfl",
+      "title": "Delivery note",
+      "after": [],
+      "type": "document",
+      "expected": "",
+      "verify": false,
+      "onMismatch": "stop",
+      "sample": null,
+      "fileName": "C01_delivery_note.png"
+    },
+    {
+      "id": "wi75twm",
+      "type": "extract",
+      "title": "Fields 2",
+      "doc": "if24434",
+      "pages": {
+        "mode": "first",
+        "list": ""
+      },
+      "fields": [
+        {
+          "key": "po_number",
+          "kind": "code",
+          "hint": "PO Number"
+        },
+        {
+          "key": "buyer_name",
+          "kind": "str",
+          "hint": "Buyer / Issued By company name"
+        },
+        {
+          "key": "supplier_name",
+          "kind": "str",
+          "hint": "Supplier / Vendor company name"
+        },
+        {
+          "key": "po_amount",
+          "kind": "money",
+          "hint": "Total PO Amount"
+        },
+        {
+          "key": "payment_terms",
+          "kind": "str",
+          "hint": "Normalize \"30 days\"/\"Net 30\" to integer (e.g. 30); keep \"Not agreed\"; empty if unclear"
+        }
+      ],
+      "when": null,
+      "after": [
+        "if24434"
+      ]
+    },
+    {
+      "id": "zru5n2v",
+      "type": "extract",
+      "title": "Fields 3",
+      "doc": "r55qcc6",
+      "pages": {
+        "mode": "first",
+        "list": ""
+      },
+      "fields": [
+        {
+          "key": "invoice_number",
+          "kind": "code",
+          "hint": "Invoice Number"
+        },
+        {
+          "key": "po_number",
+          "kind": "code",
+          "hint": "PO Reference Number"
+        },
+        {
+          "key": "buyer_name",
+          "kind": "str",
+          "hint": "Buyer / Bill To company name"
+        },
+        {
+          "key": "supplier_name",
+          "kind": "str",
+          "hint": "Supplier / Seller company name"
+        },
+        {
+          "key": "invoice_date",
+          "kind": "date",
+          "hint": "Invoice Date"
+        },
+        {
+          "key": "invoice_total",
+          "kind": "money",
+          "hint": "Final Invoice Total"
+        },
+        {
+          "key": "amount_paid",
+          "kind": "money",
+          "hint": "Amount Paid (0 if zero/none paid; leave empty if not printed or unreadable)"
+        }
+      ],
+      "when": null,
+      "after": [
+        "r55qcc6"
+      ]
+    },
+    {
+      "id": "f4deliv",
+      "type": "extract",
+      "title": "Fields 4",
+      "doc": "qemstfl",
+      "pages": {
+        "mode": "first",
+        "list": ""
+      },
+      "fields": [
+        {
+          "key": "po_number",
+          "kind": "code",
+          "hint": "PO Number"
+        },
+        {
+          "key": "delivery_date",
+          "kind": "date",
+          "hint": "Delivery Date"
+        },
+        {
+          "key": "receiver_signed",
+          "kind": "bool",
+          "hint": "Yes if signed (incl. हाँ), No if unsigned (incl. नहीं); empty if unclear"
+        },
+        {
+          "key": "written_objection",
+          "kind": "str",
+          "hint": "Output \"No objection\" if the document explicitly says None / Nil / कोई आपत्ति नहीं. Keep any real objection text verbatim. Leave empty only if absent or unreadable."
+        }
+      ],
+      "when": null,
+      "after": [
+        "qemstfl"
+      ]
+    },
+    {
+      "id": "u1fovbf",
+      "type": "check",
+      "title": "R1_FIX_DOCUMENTS",
+      "rules": [
+        { "id": "r1f01aa", "field": "b0joxmx.supplier_name", "op": "present", "value": "", "value2": "", "other": "", "severity": "flag" },
+        { "id": "r1f02ab", "field": "b0joxmx.enterprise_type", "op": "present", "value": "", "value2": "", "other": "", "severity": "flag" },
+        { "id": "r1f03ac", "field": "b0joxmx.major_activity", "op": "present", "value": "", "value2": "", "other": "", "severity": "flag" },
+        { "id": "r1f04ad", "field": "b0joxmx.registration_date", "op": "present", "value": "", "value2": "", "other": "", "severity": "flag" },
+        { "id": "r1f05ae", "field": "wi75twm.po_number", "op": "present", "value": "", "value2": "", "other": "", "severity": "flag" },
+        { "id": "r1f06af", "field": "wi75twm.buyer_name", "op": "present", "value": "", "value2": "", "other": "", "severity": "flag" },
+        { "id": "r1f07ag", "field": "wi75twm.supplier_name", "op": "present", "value": "", "value2": "", "other": "", "severity": "flag" },
+        { "id": "r1f08ah", "field": "wi75twm.po_amount", "op": "present", "value": "", "value2": "", "other": "", "severity": "flag" },
+        { "id": "r1f09ai", "field": "wi75twm.payment_terms", "op": "present", "value": "", "value2": "", "other": "", "severity": "flag" },
+        { "id": "r1f10aj", "field": "zru5n2v.invoice_number", "op": "present", "value": "", "value2": "", "other": "", "severity": "flag" },
+        { "id": "r1f11ak", "field": "zru5n2v.po_number", "op": "present", "value": "", "value2": "", "other": "", "severity": "flag" },
+        { "id": "r1f12al", "field": "zru5n2v.buyer_name", "op": "present", "value": "", "value2": "", "other": "", "severity": "flag" },
+        { "id": "r1f13am", "field": "zru5n2v.supplier_name", "op": "present", "value": "", "value2": "", "other": "", "severity": "flag" },
+        { "id": "r1f14an", "field": "zru5n2v.invoice_date", "op": "present", "value": "", "value2": "", "other": "", "severity": "flag" },
+        { "id": "r1f15ao", "field": "zru5n2v.invoice_total", "op": "present", "value": "", "value2": "", "other": "", "severity": "flag" },
+        { "id": "r1f16ap", "field": "zru5n2v.amount_paid", "op": "present", "value": "", "value2": "", "other": "", "severity": "flag" },
+        { "id": "r1f17aq", "field": "f4deliv.po_number", "op": "present", "value": "", "value2": "", "other": "", "severity": "flag" },
+        { "id": "r1f18ar", "field": "f4deliv.delivery_date", "op": "present", "value": "", "value2": "", "other": "", "severity": "flag" },
+        { "id": "r1f19as", "field": "f4deliv.receiver_signed", "op": "present", "value": "", "value2": "", "other": "", "severity": "flag" },
+        { "id": "r1f20at", "field": "f4deliv.written_objection", "op": "present", "value": "", "value2": "", "other": "", "severity": "flag" },
+        { "id": "r1f21au", "field": "zru5n2v.amount_paid", "op": "at_least", "value": "0", "value2": "", "other": "", "severity": "flag" },
+        {
+          "id": "r1f22av",
+          "field": "",
+          "op": "at_least",
+          "value": "1",
+          "value2": "",
+          "other": "",
+          "severity": "flag",
+          "calc": "if(f4deliv.receiver_signed, 1, 0)",
+          "label": "[R1 FIX_DOCUMENTS] receiver_signed is Yes",
+          "key": "r1_signed_ok"
+        },
+        {
+          "id": "r1f23aw",
+          "field": "",
+          "op": "at_least",
+          "value": "0",
+          "value2": "",
+          "other": "",
+          "severity": "flag",
+          "calc": "f4deliv.delivery_date - b0joxmx.registration_date",
+          "label": "probe_f4_days_since_reg",
+          "key": "probe_f4_days_since_reg"
+        }
+      ],
+      "when": null,
+      "after": [
+        "b0joxmx",
+        "wi75twm",
+        "zru5n2v",
+        "f4deliv"
+      ]
+    }
+  ],
+  "version": 2
+}

@@ -1,0 +1,577 @@
+{
+  "workflow": "PakkaClaim_v5_calc",
+  "ranAt": "2026-12-28T10:27:42.825Z",
+  "decision": {
+    "outcome": {
+      "status": "refer",
+      "title": "Marked for human review",
+      "summary": "16 of 48 checks are marked for human review: Fields 2: payment_terms was read; Fields 4: written_objection was read; [R3 FIX_DOCUMENTS] po_amount vs invoice_total diff <= 1 is at most 1; Fields 4: written_objection equals No objection; [R4 HUMAN_REVIEW] overdue >= 1 day (due < 2026-12-28) is at least 1; [R4 HUMAN_REVIEW] due date >= 2026-10-07 (overdue <= 82 days) is at most 82; Credit days (cap 45; 15 if Not agreed) is at least 1; Days overdue (as-of 2026-12-28) is at least 0; Interest Month 1 (INR) is at least 0; Balance after Month 1 (INR) is at least 0; Interest Month 2 (INR) is at least 0; Balance after Month 2 (INR) is at least 0; Leftover days is at least 0; Leftover interest @ 17.25% (to 3 Dec) is at least 0; Leftover interest @ 18.75% (from 4 Dec) is at least 0; Total interest (INR) is at least 0."
+    },
+    "rules": [
+      {
+        "id": "r1f01aa",
+        "label": "Fields 1: supplier_name was read",
+        "status": "pass",
+        "detail": "Fields 1: supplier_name was read: Aarav Precision Components Pvt Ltd."
+      },
+      {
+        "id": "r1f02ab",
+        "label": "Fields 1: enterprise_type was read",
+        "status": "pass",
+        "detail": "Fields 1: enterprise_type was read: Micro."
+      },
+      {
+        "id": "r1f03ac",
+        "label": "Fields 1: major_activity was read",
+        "status": "pass",
+        "detail": "Fields 1: major_activity was read: Manufacturing."
+      },
+      {
+        "id": "r1f04ad",
+        "label": "Fields 1: registration_date was read",
+        "status": "pass",
+        "detail": "Fields 1: registration_date was read: 15/06/2024."
+      },
+      {
+        "id": "r1f05ae",
+        "label": "Fields 2: po_number was read",
+        "status": "pass",
+        "detail": "Fields 2: po_number was read: PO20260002."
+      },
+      {
+        "id": "r1f06af",
+        "label": "Fields 2: buyer_name was read",
+        "status": "pass",
+        "detail": "Fields 2: buyer_name was read: Bharat Industrial Systems Ltd."
+      },
+      {
+        "id": "r1f07ag",
+        "label": "Fields 2: supplier_name was read",
+        "status": "pass",
+        "detail": "Fields 2: supplier_name was read: Aarav Precision Components Pvt Ltd."
+      },
+      {
+        "id": "r1f08ah",
+        "label": "Fields 2: po_amount was read",
+        "status": "pass",
+        "detail": "Fields 2: po_amount was read: 100,000."
+      },
+      {
+        "id": "r1f09ai",
+        "label": "Fields 2: payment_terms was read",
+        "status": "flag",
+        "detail": "Fields 2: payment_terms was not found on the page."
+      },
+      {
+        "id": "r1f10aj",
+        "label": "Fields 3: invoice_number was read",
+        "status": "pass",
+        "detail": "Fields 3: invoice_number was read: INV20260002."
+      },
+      {
+        "id": "r1f11ak",
+        "label": "Fields 3: po_number was read",
+        "status": "pass",
+        "detail": "Fields 3: po_number was read: PO20260002."
+      },
+      {
+        "id": "r1f12al",
+        "label": "Fields 3: buyer_name was read",
+        "status": "pass",
+        "detail": "Fields 3: buyer_name was read: Bharat Industrial Systems Ltd."
+      },
+      {
+        "id": "r1f13am",
+        "label": "Fields 3: supplier_name was read",
+        "status": "pass",
+        "detail": "Fields 3: supplier_name was read: Aarav Precision Components Pvt Ltd."
+      },
+      {
+        "id": "r1f14an",
+        "label": "Fields 3: invoice_date was read",
+        "status": "pass",
+        "detail": "Fields 3: invoice_date was read: 28/09/2026."
+      },
+      {
+        "id": "r1f15ao",
+        "label": "Fields 3: invoice_total was read",
+        "status": "pass",
+        "detail": "Fields 3: invoice_total was read: 1,000,000."
+      },
+      {
+        "id": "r1f16ap",
+        "label": "Fields 3: amount_paid was read",
+        "status": "pass",
+        "detail": "Fields 3: amount_paid was read: 0."
+      },
+      {
+        "id": "r1f17aq",
+        "label": "Fields 4: po_number was read",
+        "status": "pass",
+        "detail": "Fields 4: po_number was read: PO20260002."
+      },
+      {
+        "id": "r1f18ar",
+        "label": "Fields 4: delivery_date was read",
+        "status": "pass",
+        "detail": "Fields 4: delivery_date was read: 01/10/2026."
+      },
+      {
+        "id": "r1f19as",
+        "label": "Fields 4: receiver_signed was read",
+        "status": "pass",
+        "detail": "Fields 4: receiver_signed was read: true."
+      },
+      {
+        "id": "r1f20at",
+        "label": "Fields 4: written_objection was read",
+        "status": "flag",
+        "detail": "Fields 4: written_objection was not found on the page."
+      },
+      {
+        "id": "r1f21au",
+        "label": "Fields 3: amount_paid is at least 0",
+        "status": "pass",
+        "detail": "Fields 3: amount_paid is 0, at least 0."
+      },
+      {
+        "id": "r1f22av",
+        "label": "[R1 FIX_DOCUMENTS] receiver_signed is Yes is at least 1",
+        "status": "pass",
+        "detail": "[R1 FIX_DOCUMENTS] receiver_signed is Yes is 1, at least 1."
+      },
+      {
+        "id": "r2n01aa",
+        "label": "Fields 1: enterprise_type does not equal Medium",
+        "status": "pass",
+        "detail": "Fields 1: enterprise_type is Micro."
+      },
+      {
+        "id": "r2n02ab",
+        "label": "Fields 1: major_activity does not equal Trading",
+        "status": "pass",
+        "detail": "Fields 1: major_activity is Manufacturing."
+      },
+      {
+        "id": "r2n03ac",
+        "label": "[R2 NOT_ELIGIBLE] registered on or before invoice_date is at least 0",
+        "status": "pass",
+        "detail": "[R2 NOT_ELIGIBLE] registered on or before invoice_date is 835, at least 0."
+      },
+      {
+        "id": "r3m01aa",
+        "label": "Fields 1: supplier_name is the same name as Fields 2: supplier_name",
+        "status": "pass",
+        "detail": "Fields 1: supplier_name (Aarav Precision Components Pvt Ltd) and Fields 2: supplier_name (Aarav Precision Components Pvt Ltd) are the same name: 100% alike, at least 85%."
+      },
+      {
+        "id": "r3m02ab",
+        "label": "Fields 1: supplier_name is the same name as Fields 3: supplier_name",
+        "status": "pass",
+        "detail": "Fields 1: supplier_name (Aarav Precision Components Pvt Ltd) and Fields 3: supplier_name (Aarav Precision Components Pvt Ltd) are the same name: 100% alike, at least 85%."
+      },
+      {
+        "id": "r3m03ac",
+        "label": "Fields 2: buyer_name is the same name as Fields 3: buyer_name",
+        "status": "pass",
+        "detail": "Fields 2: buyer_name (Bharat Industrial Systems Ltd) and Fields 3: buyer_name (Bharat Industrial Systems Ltd) are the same name: 100% alike, at least 85%."
+      },
+      {
+        "id": "r3m04ad",
+        "label": "Fields 2: po_number matches Fields 3: po_number",
+        "status": "pass",
+        "detail": "Fields 2: po_number and Fields 3: po_number agree: PO20260002."
+      },
+      {
+        "id": "r3m05ae",
+        "label": "Fields 2: po_number matches Fields 4: po_number",
+        "status": "pass",
+        "detail": "Fields 2: po_number and Fields 4: po_number agree: PO20260002."
+      },
+      {
+        "id": "r3m06af",
+        "label": "[R3 FIX_DOCUMENTS] po_amount vs invoice_total diff <= 1 is at most 1",
+        "status": "flag",
+        "detail": "[R3 FIX_DOCUMENTS] po_amount vs invoice_total diff <= 1 is 900,000, not at most 1."
+      },
+      {
+        "id": "r4h01aa",
+        "label": "Fields 1: enterprise_type equals Micro or Fields 1: enterprise_type equals Small or Fields 1: enterprise_type equals Medium",
+        "status": "pass",
+        "detail": "any one of the rules hold. yes: Fields 1: enterprise_type is Micro. unclear: Fields 1: enterprise_type is Micro, not Small. unclear: Fields 1: enterprise_type is Micro, not Medium."
+      },
+      {
+        "id": "r4h02ab",
+        "label": "Fields 1: major_activity equals Manufacturing or Fields 1: major_activity equals Services or Fields 1: major_activity equals Trading",
+        "status": "pass",
+        "detail": "any one of the rules hold. yes: Fields 1: major_activity is Manufacturing. unclear: Fields 1: major_activity is Manufacturing, not Services. unclear: Fields 1: major_activity is Manufacturing, not Trading."
+      },
+      {
+        "id": "r4h03ac",
+        "label": "Fields 4: written_objection equals No objection",
+        "status": "flag",
+        "detail": "Fields 4: written_objection was not read, so this check could not be made. Marked for human review."
+      },
+      {
+        "id": "r4h04ad",
+        "label": "Fields 3: amount_paid is at most 0",
+        "status": "pass",
+        "detail": "Fields 3: amount_paid is 0, at most 0."
+      },
+      {
+        "id": "r4h05ae",
+        "label": "[R4 HUMAN_REVIEW] overdue >= 1 day (due < 2026-12-28) is at least 1",
+        "status": "flag",
+        "detail": "[R4 HUMAN_REVIEW] overdue >= 1 day (due < 2026-12-28) was not read, so this check could not be made. Marked for human review."
+      },
+      {
+        "id": "r4h06af",
+        "label": "[R4 HUMAN_REVIEW] due date >= 2026-10-07 (overdue <= 82 days) is at most 82",
+        "status": "flag",
+        "detail": "[R4 HUMAN_REVIEW] due date >= 2026-10-07 (overdue <= 82 days) was not read, so this check could not be made. Marked for human review."
+      },
+      {
+        "id": "c1r01aa",
+        "label": "Credit days (cap 45; 15 if Not agreed) is at least 1",
+        "status": "flag",
+        "detail": "Credit days (cap 45; 15 if Not agreed) was not read, so this check could not be made. Marked for human review."
+      },
+      {
+        "id": "c1r02ab",
+        "label": "Days overdue (as-of 2026-12-28) is at least 0",
+        "status": "flag",
+        "detail": "Days overdue (as-of 2026-12-28) was not read, so this check could not be made. Marked for human review."
+      },
+      {
+        "id": "c1r03ac",
+        "label": "Unpaid principal (INR) is at least 0",
+        "status": "pass",
+        "detail": "Unpaid principal (INR) is 1,000,000, at least 0."
+      },
+      {
+        "id": "c2r01aa",
+        "label": "Interest Month 1 (INR) is at least 0",
+        "status": "flag",
+        "detail": "Interest Month 1 (INR) was not read, so this check could not be made. Marked for human review."
+      },
+      {
+        "id": "c2r02ab",
+        "label": "Balance after Month 1 (INR) is at least 0",
+        "status": "flag",
+        "detail": "Balance after Month 1 (INR) was not read, so this check could not be made. Marked for human review."
+      },
+      {
+        "id": "c3r01aa",
+        "label": "Interest Month 2 (INR) is at least 0",
+        "status": "flag",
+        "detail": "Interest Month 2 (INR) was not read, so this check could not be made. Marked for human review."
+      },
+      {
+        "id": "c3r02ab",
+        "label": "Balance after Month 2 (INR) is at least 0",
+        "status": "flag",
+        "detail": "Balance after Month 2 (INR) was not read, so this check could not be made. Marked for human review."
+      },
+      {
+        "id": "c4r01aa",
+        "label": "Leftover days is at least 0",
+        "status": "flag",
+        "detail": "Leftover days was not read, so this check could not be made. Marked for human review."
+      },
+      {
+        "id": "c4r02ab",
+        "label": "Leftover interest @ 17.25% (to 3 Dec) is at least 0",
+        "status": "flag",
+        "detail": "Leftover interest @ 17.25% (to 3 Dec) was not read, so this check could not be made. Marked for human review."
+      },
+      {
+        "id": "c4r03ac",
+        "label": "Leftover interest @ 18.75% (from 4 Dec) is at least 0",
+        "status": "flag",
+        "detail": "Leftover interest @ 18.75% (from 4 Dec) was not read, so this check could not be made. Marked for human review."
+      },
+      {
+        "id": "c4r04ad",
+        "label": "Total interest (INR) is at least 0",
+        "status": "flag",
+        "detail": "Total interest (INR) was not read, so this check could not be made. Marked for human review."
+      }
+    ],
+    "figures": [
+      {
+        "label": "[R1 FIX_DOCUMENTS] receiver_signed is Yes",
+        "value": "1"
+      },
+      {
+        "label": "[R2 NOT_ELIGIBLE] registered on or before invoice_date",
+        "value": "835"
+      },
+      {
+        "label": "[R3 FIX_DOCUMENTS] po_amount vs invoice_total diff <= 1",
+        "value": "9,00,000"
+      },
+      {
+        "label": "[R4 HUMAN_REVIEW] overdue >= 1 day (due < 2026-12-28)",
+        "value": "not read"
+      },
+      {
+        "label": "[R4 HUMAN_REVIEW] due date >= 2026-10-07 (overdue <= 82 days)",
+        "value": "not read"
+      },
+      {
+        "label": "Credit days (cap 45; 15 if Not agreed)",
+        "value": "not read"
+      },
+      {
+        "label": "Days overdue (as-of 2026-12-28)",
+        "value": "not read"
+      },
+      {
+        "label": "Unpaid principal (INR)",
+        "value": "10,00,000"
+      },
+      {
+        "label": "Interest Month 1 (INR)",
+        "value": "not read"
+      },
+      {
+        "label": "Balance after Month 1 (INR)",
+        "value": "not read"
+      },
+      {
+        "label": "Interest Month 2 (INR)",
+        "value": "not read"
+      },
+      {
+        "label": "Balance after Month 2 (INR)",
+        "value": "not read"
+      },
+      {
+        "label": "Leftover days",
+        "value": "not read"
+      },
+      {
+        "label": "Leftover interest @ 17.25% (to 3 Dec)",
+        "value": "not read"
+      },
+      {
+        "label": "Leftover interest @ 18.75% (from 4 Dec)",
+        "value": "not read"
+      },
+      {
+        "label": "Total interest (INR)",
+        "value": "not read"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "id": "z69asfh",
+      "title": "Udyam certificate",
+      "type": "document",
+      "status": "done",
+      "facts": {},
+      "text": "",
+      "note": "Not verified: the model was not asked what kind of document this is.",
+      "error": null
+    },
+    {
+      "id": "b0joxmx",
+      "title": "Fields 1",
+      "type": "extract",
+      "status": "done",
+      "facts": {
+        "supplier_name": "Aarav Precision Components Pvt Ltd",
+        "enterprise_type": "Micro",
+        "major_activity": "Manufacturing",
+        "registration_date": "15/06/2024"
+      },
+      "text": "{\"supplier_name\": \"Aarav Precision Components Pvt Ltd\", \"enterprise_type\": \"Micro\", \"major_activity\": \"Manufacturing\", \"registration_date\": \"15/06/2024\"}",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "if24434",
+      "title": "Purchase order",
+      "type": "document",
+      "status": "done",
+      "facts": {},
+      "text": "",
+      "note": "Not verified: the model was not asked what kind of document this is.",
+      "error": null
+    },
+    {
+      "id": "r55qcc6",
+      "title": "Invoice",
+      "type": "document",
+      "status": "done",
+      "facts": {},
+      "text": "",
+      "note": "Not verified: the model was not asked what kind of document this is.",
+      "error": null
+    },
+    {
+      "id": "qemstfl",
+      "title": "Delivery note",
+      "type": "document",
+      "status": "done",
+      "facts": {},
+      "text": "",
+      "note": "Not verified: the model was not asked what kind of document this is.",
+      "error": null
+    },
+    {
+      "id": "wi75twm",
+      "title": "Fields 2",
+      "type": "extract",
+      "status": "done",
+      "facts": {
+        "po_number": "PO20260002",
+        "buyer_name": "Bharat Industrial Systems Ltd",
+        "supplier_name": "Aarav Precision Components Pvt Ltd",
+        "po_amount": 100000,
+        "payment_terms": null
+      },
+      "text": "{\"po_number\": \"PO-2026-0002\", \"buyer_name\": \"Bharat Industrial Systems Ltd\", \"supplier_name\": \"Aarav Precision Components Pvt Ltd\", \"po_amount\": 100000, \"payment_terms\": null}",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "zru5n2v",
+      "title": "Fields 3",
+      "type": "extract",
+      "status": "done",
+      "facts": {
+        "invoice_number": "INV20260002",
+        "po_number": "PO20260002",
+        "buyer_name": "Bharat Industrial Systems Ltd",
+        "supplier_name": "Aarav Precision Components Pvt Ltd",
+        "invoice_date": "28/09/2026",
+        "invoice_total": 1000000,
+        "amount_paid": 0
+      },
+      "text": "```json\n{\n  \"invoice_number\": \"INV-2026-0002\",\n  \"po_number\": \"PO-2026-0002\",\n  \"buyer_name\": \"Bharat Industrial Systems Ltd\",\n  \"supplier_name\": \"Aarav Precision Components Pvt Ltd\",\n  \"invoice_date\": \"28/09/2026\",\n  \"invoice_total\": 1000000,\n  \"amount_paid\": 0\n}\n```",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "f4deliv",
+      "title": "Fields 4",
+      "type": "extract",
+      "status": "done",
+      "facts": {
+        "po_number": "PO20260002",
+        "delivery_date": "01/10/2026",
+        "receiver_signed": true,
+        "written_objection": null
+      },
+      "text": "```json\n{\n  \"po_number\": \"PO-2026-0002\",\n  \"delivery_date\": \"01/10/2026\",\n  \"receiver_signed\": true,\n  \"written_objection\": \"None\"\n}\n```",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "u1fovbf",
+      "title": "R1_FIX_DOCUMENTS",
+      "type": "check",
+      "status": "done",
+      "facts": {
+        "r1_signed_ok": 1
+      },
+      "text": "",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "r2notel",
+      "title": "R2_NOT_ELIGIBLE",
+      "type": "check",
+      "status": "done",
+      "facts": {
+        "r2_reg_to_inv_days": 835
+      },
+      "text": "",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "r3misma",
+      "title": "R3_FIX_DOCUMENTS",
+      "type": "check",
+      "status": "done",
+      "facts": {
+        "r3_po_inv_diff": 900000
+      },
+      "text": "",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "r4revie",
+      "title": "R4_HUMAN_REVIEW",
+      "type": "check",
+      "status": "done",
+      "facts": {
+        "r4_days_overdue": null,
+        "r4_days_overdue_max82": null
+      },
+      "text": "",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "calc1bs",
+      "title": "CALC_1_BASICS",
+      "type": "check",
+      "status": "done",
+      "facts": {
+        "credit_days": null,
+        "days_overdue": null,
+        "unpaid_amount": 1000000
+      },
+      "text": "",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "calc2m1",
+      "title": "CALC_2_MONTH1",
+      "type": "check",
+      "status": "done",
+      "facts": {
+        "m1_interest": null,
+        "bal_after_m1": null
+      },
+      "text": "",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "calc3m2",
+      "title": "CALC_3_MONTH2",
+      "type": "check",
+      "status": "done",
+      "facts": {
+        "m2_interest": null,
+        "bal_after_m2": null
+      },
+      "text": "",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "calc4tt",
+      "title": "CALC_4_TOTAL",
+      "type": "check",
+      "status": "done",
+      "facts": {
+        "leftover_days": null,
+        "rem_int_1725": null,
+        "rem_int_1875": null,
+        "total_interest": null
+      },
+      "text": "",
+      "note": null,
+      "error": null
+    }
+  ]
+}

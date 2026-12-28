@@ -1,0 +1,863 @@
+{
+  "id": "pkhnt6v",
+  "name": "PakkaClaim_v6_hints",
+  "blocks": [
+    {
+      "id": "z69asfh",
+      "title": "Udyam certificate",
+      "after": [],
+      "type": "document",
+      "expected": "",
+      "verify": false,
+      "onMismatch": "stop",
+      "sample": null,
+      "fileName": "C01_udyam.png"
+    },
+    {
+      "id": "b0joxmx",
+      "title": "Fields 1",
+      "after": [
+        "z69asfh"
+      ],
+      "type": "extract",
+      "doc": "z69asfh",
+      "pages": {
+        "mode": "first",
+        "list": ""
+      },
+      "fields": [
+        {
+          "key": "supplier_name",
+          "kind": "str",
+          "hint": "Exact Name of Enterprise"
+        },
+        {
+          "key": "enterprise_type",
+          "kind": "str",
+          "hint": "Type of Enterprise (Micro, Small, or Medium if printed; leave empty if unreadable)"
+        },
+        {
+          "key": "major_activity",
+          "kind": "str",
+          "hint": "Major Activity (Manufacturing, Services, or Trading if printed; leave empty if unreadable)"
+        },
+        {
+          "key": "registration_date",
+          "kind": "date",
+          "hint": "Date of Udyam Registration (leave empty if absent or unreadable)"
+        }
+      ],
+      "when": null
+    },
+    {
+      "id": "if24434",
+      "title": "Purchase order",
+      "after": [],
+      "type": "document",
+      "expected": "",
+      "verify": false,
+      "onMismatch": "stop",
+      "sample": null,
+      "fileName": "C01_po.png"
+    },
+    {
+      "id": "r55qcc6",
+      "title": "Invoice",
+      "after": [],
+      "type": "document",
+      "expected": "",
+      "verify": false,
+      "onMismatch": "stop",
+      "sample": null,
+      "fileName": "C01_invoice.png"
+    },
+    {
+      "id": "qemstfl",
+      "title": "Delivery note",
+      "after": [],
+      "type": "document",
+      "expected": "",
+      "verify": false,
+      "onMismatch": "stop",
+      "sample": null,
+      "fileName": "C01_delivery_note.png"
+    },
+    {
+      "id": "wi75twm",
+      "type": "extract",
+      "title": "Fields 2",
+      "doc": "if24434",
+      "pages": {
+        "mode": "first",
+        "list": ""
+      },
+      "fields": [
+        {
+          "key": "po_number",
+          "kind": "code",
+          "hint": "PO Number"
+        },
+        {
+          "key": "buyer_name",
+          "kind": "str",
+          "hint": "Buyer / Issued By company name"
+        },
+        {
+          "key": "supplier_name",
+          "kind": "str",
+          "hint": "Supplier / Vendor company name"
+        },
+        {
+          "key": "po_amount",
+          "kind": "money",
+          "hint": "Total PO Amount in INR. Read Indian lakh commas carefully (count digits before the decimal point; 1,00,000.00 has 6 digits = 100000, not 1000000)."
+        },
+        {
+          "key": "payment_terms",
+          "kind": "str",
+          "hint": "If the document says \"Not agreed\" (or no credit period agreed), output the exact text \"Not agreed\" (do NOT return null). Otherwise output integer days only (e.g. \"30 days\" or \"Net 30\" -> 30). Leave empty only if absent or unreadable."
+        }
+      ],
+      "when": null,
+      "after": [
+        "if24434"
+      ]
+    },
+    {
+      "id": "zru5n2v",
+      "type": "extract",
+      "title": "Fields 3",
+      "doc": "r55qcc6",
+      "pages": {
+        "mode": "first",
+        "list": ""
+      },
+      "fields": [
+        {
+          "key": "invoice_number",
+          "kind": "code",
+          "hint": "Invoice Number"
+        },
+        {
+          "key": "po_number",
+          "kind": "code",
+          "hint": "PO Reference Number"
+        },
+        {
+          "key": "buyer_name",
+          "kind": "str",
+          "hint": "Buyer / Bill To company name"
+        },
+        {
+          "key": "supplier_name",
+          "kind": "str",
+          "hint": "Supplier / Seller company name"
+        },
+        {
+          "key": "invoice_date",
+          "kind": "date",
+          "hint": "Invoice Date"
+        },
+        {
+          "key": "invoice_total",
+          "kind": "money",
+          "hint": "Final Invoice Total in INR. Read Indian lakh commas carefully (count digits before the decimal point; 1,00,000.00 has 6 digits = 100000, NOT 1000000)."
+        },
+        {
+          "key": "amount_paid",
+          "kind": "money",
+          "hint": "Amount Paid (0 if zero/none paid; leave empty if not printed or unreadable)"
+        }
+      ],
+      "when": null,
+      "after": [
+        "r55qcc6"
+      ]
+    },
+    {
+      "id": "f4deliv",
+      "type": "extract",
+      "title": "Fields 4",
+      "doc": "qemstfl",
+      "pages": {
+        "mode": "first",
+        "list": ""
+      },
+      "fields": [
+        {
+          "key": "po_number",
+          "kind": "code",
+          "hint": "PO Number"
+        },
+        {
+          "key": "delivery_date",
+          "kind": "date",
+          "hint": "Delivery Date"
+        },
+        {
+          "key": "receiver_signed",
+          "kind": "bool",
+          "hint": "Yes if signed (incl. हाँ), No if unsigned (incl. नहीं); empty if unclear"
+        },
+        {
+          "key": "written_objection",
+          "kind": "str",
+          "hint": "CRITICAL: Never output the word \"None\" or \"Nil\". If the document explicitly says None / Nil / No objection / कोई आपत्ति नहीं, output the exact phrase \"No objection\". Copy any real objection verbatim. Leave empty only if absent or unreadable."
+        }
+      ],
+      "when": null,
+      "after": [
+        "qemstfl"
+      ]
+    },
+    {
+      "id": "u1fovbf",
+      "type": "check",
+      "title": "R1_FIX_DOCUMENTS",
+      "rules": [
+        {
+          "id": "r1f01aa",
+          "field": "b0joxmx.supplier_name",
+          "op": "present",
+          "value": "",
+          "value2": "",
+          "other": "",
+          "severity": "flag"
+        },
+        {
+          "id": "r1f02ab",
+          "field": "b0joxmx.enterprise_type",
+          "op": "present",
+          "value": "",
+          "value2": "",
+          "other": "",
+          "severity": "flag"
+        },
+        {
+          "id": "r1f03ac",
+          "field": "b0joxmx.major_activity",
+          "op": "present",
+          "value": "",
+          "value2": "",
+          "other": "",
+          "severity": "flag"
+        },
+        {
+          "id": "r1f04ad",
+          "field": "b0joxmx.registration_date",
+          "op": "present",
+          "value": "",
+          "value2": "",
+          "other": "",
+          "severity": "flag"
+        },
+        {
+          "id": "r1f05ae",
+          "field": "wi75twm.po_number",
+          "op": "present",
+          "value": "",
+          "value2": "",
+          "other": "",
+          "severity": "flag"
+        },
+        {
+          "id": "r1f06af",
+          "field": "wi75twm.buyer_name",
+          "op": "present",
+          "value": "",
+          "value2": "",
+          "other": "",
+          "severity": "flag"
+        },
+        {
+          "id": "r1f07ag",
+          "field": "wi75twm.supplier_name",
+          "op": "present",
+          "value": "",
+          "value2": "",
+          "other": "",
+          "severity": "flag"
+        },
+        {
+          "id": "r1f08ah",
+          "field": "wi75twm.po_amount",
+          "op": "present",
+          "value": "",
+          "value2": "",
+          "other": "",
+          "severity": "flag"
+        },
+        {
+          "id": "r1f09ai",
+          "field": "wi75twm.payment_terms",
+          "op": "present",
+          "value": "",
+          "value2": "",
+          "other": "",
+          "severity": "flag"
+        },
+        {
+          "id": "r1f10aj",
+          "field": "zru5n2v.invoice_number",
+          "op": "present",
+          "value": "",
+          "value2": "",
+          "other": "",
+          "severity": "flag"
+        },
+        {
+          "id": "r1f11ak",
+          "field": "zru5n2v.po_number",
+          "op": "present",
+          "value": "",
+          "value2": "",
+          "other": "",
+          "severity": "flag"
+        },
+        {
+          "id": "r1f12al",
+          "field": "zru5n2v.buyer_name",
+          "op": "present",
+          "value": "",
+          "value2": "",
+          "other": "",
+          "severity": "flag"
+        },
+        {
+          "id": "r1f13am",
+          "field": "zru5n2v.supplier_name",
+          "op": "present",
+          "value": "",
+          "value2": "",
+          "other": "",
+          "severity": "flag"
+        },
+        {
+          "id": "r1f14an",
+          "field": "zru5n2v.invoice_date",
+          "op": "present",
+          "value": "",
+          "value2": "",
+          "other": "",
+          "severity": "flag"
+        },
+        {
+          "id": "r1f15ao",
+          "field": "zru5n2v.invoice_total",
+          "op": "present",
+          "value": "",
+          "value2": "",
+          "other": "",
+          "severity": "flag"
+        },
+        {
+          "id": "r1f16ap",
+          "field": "zru5n2v.amount_paid",
+          "op": "present",
+          "value": "",
+          "value2": "",
+          "other": "",
+          "severity": "flag"
+        },
+        {
+          "id": "r1f17aq",
+          "field": "f4deliv.po_number",
+          "op": "present",
+          "value": "",
+          "value2": "",
+          "other": "",
+          "severity": "flag"
+        },
+        {
+          "id": "r1f18ar",
+          "field": "f4deliv.delivery_date",
+          "op": "present",
+          "value": "",
+          "value2": "",
+          "other": "",
+          "severity": "flag"
+        },
+        {
+          "id": "r1f19as",
+          "field": "f4deliv.receiver_signed",
+          "op": "present",
+          "value": "",
+          "value2": "",
+          "other": "",
+          "severity": "flag"
+        },
+        {
+          "id": "r1f20at",
+          "field": "f4deliv.written_objection",
+          "op": "present",
+          "value": "",
+          "value2": "",
+          "other": "",
+          "severity": "flag"
+        },
+        {
+          "id": "r1f21au",
+          "field": "zru5n2v.amount_paid",
+          "op": "at_least",
+          "value": "0",
+          "value2": "",
+          "other": "",
+          "severity": "flag"
+        },
+        {
+          "id": "r1f22av",
+          "field": "",
+          "op": "at_least",
+          "value": "1",
+          "value2": "",
+          "other": "",
+          "severity": "flag",
+          "calc": "if(f4deliv.receiver_signed, 1, 0)",
+          "label": "[R1 FIX_DOCUMENTS] receiver_signed is Yes",
+          "key": "r1_signed_ok"
+        }
+      ],
+      "when": null,
+      "after": [
+        "b0joxmx",
+        "wi75twm",
+        "zru5n2v",
+        "f4deliv"
+      ]
+    },
+    {
+      "id": "r2notel",
+      "type": "check",
+      "title": "R2_NOT_ELIGIBLE",
+      "rules": [
+        {
+          "id": "r2n01aa",
+          "field": "b0joxmx.enterprise_type",
+          "op": "not_equals",
+          "value": "Medium",
+          "value2": "",
+          "other": "",
+          "severity": "fail"
+        },
+        {
+          "id": "r2n02ab",
+          "field": "b0joxmx.major_activity",
+          "op": "not_equals",
+          "value": "Trading",
+          "value2": "",
+          "other": "",
+          "severity": "fail"
+        },
+        {
+          "id": "r2n03ac",
+          "field": "",
+          "op": "at_least",
+          "value": "0",
+          "value2": "",
+          "other": "",
+          "severity": "fail",
+          "calc": "zru5n2v.invoice_date - b0joxmx.registration_date",
+          "label": "[R2 NOT_ELIGIBLE] registered on or before invoice_date",
+          "key": "r2_reg_to_inv_days"
+        }
+      ],
+      "when": null,
+      "after": [
+        "b0joxmx",
+        "wi75twm",
+        "zru5n2v",
+        "f4deliv"
+      ]
+    },
+    {
+      "id": "r3misma",
+      "type": "check",
+      "title": "R3_FIX_DOCUMENTS",
+      "rules": [
+        {
+          "id": "r3m01aa",
+          "field": "b0joxmx.supplier_name",
+          "op": "name_match",
+          "value": "",
+          "value2": "",
+          "other": "wi75twm.supplier_name",
+          "severity": "flag"
+        },
+        {
+          "id": "r3m02ab",
+          "field": "b0joxmx.supplier_name",
+          "op": "name_match",
+          "value": "",
+          "value2": "",
+          "other": "zru5n2v.supplier_name",
+          "severity": "flag"
+        },
+        {
+          "id": "r3m03ac",
+          "field": "wi75twm.buyer_name",
+          "op": "name_match",
+          "value": "",
+          "value2": "",
+          "other": "zru5n2v.buyer_name",
+          "severity": "flag"
+        },
+        {
+          "id": "r3m04ad",
+          "field": "wi75twm.po_number",
+          "op": "same_as",
+          "value": "",
+          "value2": "",
+          "other": "zru5n2v.po_number",
+          "severity": "flag"
+        },
+        {
+          "id": "r3m05ae",
+          "field": "wi75twm.po_number",
+          "op": "same_as",
+          "value": "",
+          "value2": "",
+          "other": "f4deliv.po_number",
+          "severity": "flag"
+        },
+        {
+          "id": "r3m06af",
+          "field": "",
+          "op": "at_most",
+          "value": "1",
+          "value2": "",
+          "other": "",
+          "severity": "flag",
+          "calc": "abs(wi75twm.po_amount - zru5n2v.invoice_total)",
+          "label": "[R3 FIX_DOCUMENTS] po_amount vs invoice_total diff <= 1",
+          "key": "r3_po_inv_diff"
+        }
+      ],
+      "when": null,
+      "after": [
+        "b0joxmx",
+        "wi75twm",
+        "zru5n2v",
+        "f4deliv"
+      ]
+    },
+    {
+      "id": "r4revie",
+      "type": "check",
+      "title": "R4_HUMAN_REVIEW",
+      "rules": [
+        {
+          "id": "r4h01aa",
+          "field": "",
+          "op": "group",
+          "value": "",
+          "value2": "",
+          "other": "",
+          "severity": "flag",
+          "mode": "any",
+          "items": [
+            {
+              "id": "r4h01g1",
+              "field": "b0joxmx.enterprise_type",
+              "op": "equals",
+              "value": "Micro",
+              "value2": "",
+              "other": "",
+              "severity": "flag"
+            },
+            {
+              "id": "r4h01g2",
+              "field": "b0joxmx.enterprise_type",
+              "op": "equals",
+              "value": "Small",
+              "value2": "",
+              "other": "",
+              "severity": "flag"
+            },
+            {
+              "id": "r4h01g3",
+              "field": "b0joxmx.enterprise_type",
+              "op": "equals",
+              "value": "Medium",
+              "value2": "",
+              "other": "",
+              "severity": "flag"
+            }
+          ]
+        },
+        {
+          "id": "r4h02ab",
+          "field": "",
+          "op": "group",
+          "value": "",
+          "value2": "",
+          "other": "",
+          "severity": "flag",
+          "mode": "any",
+          "items": [
+            {
+              "id": "r4h02g1",
+              "field": "b0joxmx.major_activity",
+              "op": "equals",
+              "value": "Manufacturing",
+              "value2": "",
+              "other": "",
+              "severity": "flag"
+            },
+            {
+              "id": "r4h02g2",
+              "field": "b0joxmx.major_activity",
+              "op": "equals",
+              "value": "Services",
+              "value2": "",
+              "other": "",
+              "severity": "flag"
+            },
+            {
+              "id": "r4h02g3",
+              "field": "b0joxmx.major_activity",
+              "op": "equals",
+              "value": "Trading",
+              "value2": "",
+              "other": "",
+              "severity": "flag"
+            }
+          ]
+        },
+        {
+          "id": "r4h03ac",
+          "field": "f4deliv.written_objection",
+          "op": "equals",
+          "value": "No objection",
+          "value2": "",
+          "other": "",
+          "severity": "flag"
+        },
+        {
+          "id": "r4h04ad",
+          "field": "zru5n2v.amount_paid",
+          "op": "at_most",
+          "value": "0",
+          "value2": "",
+          "other": "",
+          "severity": "flag"
+        },
+        {
+          "id": "r4h05ae",
+          "field": "",
+          "op": "at_least",
+          "value": "1",
+          "value2": "",
+          "other": "",
+          "severity": "flag",
+          "calc": "(20815 - f4deliv.delivery_date) - if(wi75twm.payment_terms == \"Not agreed\", 15, min(wi75twm.payment_terms, 45))",
+          "label": "[R4 HUMAN_REVIEW] overdue >= 1 day (due < 2026-12-28)",
+          "key": "r4_days_overdue"
+        },
+        {
+          "id": "r4h06af",
+          "field": "",
+          "op": "at_most",
+          "value": "82",
+          "value2": "",
+          "other": "",
+          "severity": "flag",
+          "calc": "(20815 - f4deliv.delivery_date) - if(wi75twm.payment_terms == \"Not agreed\", 15, min(wi75twm.payment_terms, 45))",
+          "label": "[R4 HUMAN_REVIEW] due date >= 2026-10-07 (overdue <= 82 days)",
+          "key": "r4_days_overdue_max82"
+        }
+      ],
+      "when": null,
+      "after": [
+        "b0joxmx",
+        "wi75twm",
+        "zru5n2v",
+        "f4deliv"
+      ]
+    },
+    {
+      "id": "calc1bs",
+      "type": "check",
+      "title": "CALC_1_BASICS",
+      "rules": [
+        {
+          "id": "c1r01aa",
+          "field": "",
+          "op": "at_least",
+          "value": "1",
+          "value2": "",
+          "other": "",
+          "severity": "flag",
+          "calc": "if(wi75twm.payment_terms == \"Not agreed\", 15, min(wi75twm.payment_terms, 45))",
+          "label": "Credit days (cap 45; 15 if Not agreed)",
+          "key": "credit_days"
+        },
+        {
+          "id": "c1r02ab",
+          "field": "",
+          "op": "at_least",
+          "value": "0",
+          "value2": "",
+          "other": "",
+          "severity": "flag",
+          "calc": "(20815 - f4deliv.delivery_date) - if(wi75twm.payment_terms == \"Not agreed\", 15, min(wi75twm.payment_terms, 45))",
+          "label": "Days overdue (as-of 2026-12-28)",
+          "key": "days_overdue"
+        },
+        {
+          "id": "c1r03ac",
+          "field": "",
+          "op": "at_least",
+          "value": "0",
+          "value2": "",
+          "other": "",
+          "severity": "flag",
+          "calc": "zru5n2v.invoice_total - zru5n2v.amount_paid",
+          "label": "Unpaid principal (INR)",
+          "key": "unpaid_amount"
+        }
+      ],
+      "when": null,
+      "after": [
+        "b0joxmx",
+        "wi75twm",
+        "zru5n2v",
+        "f4deliv"
+      ]
+    },
+    {
+      "id": "calc2m1",
+      "type": "check",
+      "title": "CALC_2_MONTH1",
+      "rules": [
+        {
+          "id": "c2r01aa",
+          "field": "",
+          "op": "at_least",
+          "value": "0",
+          "value2": "",
+          "other": "",
+          "severity": "flag",
+          "calc": "if(calc1bs.days_overdue >= 30, if(calc1bs.days_overdue <= 82, zru5n2v.invoice_total * if(calc1bs.days_overdue >= 59, 0.1725/12, (0.1725/12)*(min(30, max(0, calc1bs.days_overdue - 25))/30) + (0.1875/12)*((30 - min(30, max(0, calc1bs.days_overdue - 25)))/30)), 0), 0)",
+          "label": "Interest Month 1 (INR)",
+          "key": "m1_interest"
+        },
+        {
+          "id": "c2r02ab",
+          "field": "",
+          "op": "at_least",
+          "value": "0",
+          "value2": "",
+          "other": "",
+          "severity": "flag",
+          "calc": "zru5n2v.invoice_total + if(calc1bs.days_overdue >= 30, if(calc1bs.days_overdue <= 82, zru5n2v.invoice_total * if(calc1bs.days_overdue >= 59, 0.1725/12, (0.1725/12)*(min(30, max(0, calc1bs.days_overdue - 25))/30) + (0.1875/12)*((30 - min(30, max(0, calc1bs.days_overdue - 25)))/30)), 0), 0)",
+          "label": "Balance after Month 1 (INR)",
+          "key": "bal_after_m1"
+        }
+      ],
+      "when": null,
+      "after": [
+        "zru5n2v",
+        "calc1bs"
+      ]
+    },
+    {
+      "id": "calc3m2",
+      "type": "check",
+      "title": "CALC_3_MONTH2",
+      "rules": [
+        {
+          "id": "c3r01aa",
+          "field": "",
+          "op": "at_least",
+          "value": "0",
+          "value2": "",
+          "other": "",
+          "severity": "flag",
+          "calc": "if(calc1bs.days_overdue >= 61, if(calc1bs.days_overdue <= 82, calc2m1.bal_after_m1 * ((0.1725/12)*((calc1bs.days_overdue - 56)/30) + (0.1875/12)*((30 - (calc1bs.days_overdue - 56))/30)), 0), 0)",
+          "label": "Interest Month 2 (INR)",
+          "key": "m2_interest"
+        },
+        {
+          "id": "c3r02ab",
+          "field": "",
+          "op": "at_least",
+          "value": "0",
+          "value2": "",
+          "other": "",
+          "severity": "flag",
+          "calc": "calc2m1.bal_after_m1 + if(calc1bs.days_overdue >= 61, if(calc1bs.days_overdue <= 82, calc2m1.bal_after_m1 * ((0.1725/12)*((calc1bs.days_overdue - 56)/30) + (0.1875/12)*((30 - (calc1bs.days_overdue - 56))/30)), 0), 0)",
+          "label": "Balance after Month 2 (INR)",
+          "key": "bal_after_m2"
+        }
+      ],
+      "when": null,
+      "after": [
+        "calc1bs",
+        "calc2m1"
+      ]
+    },
+    {
+      "id": "calc4tt",
+      "type": "check",
+      "title": "CALC_4_TOTAL",
+      "rules": [
+        {
+          "id": "c4r01aa",
+          "field": "",
+          "op": "at_least",
+          "value": "0",
+          "value2": "",
+          "other": "",
+          "severity": "flag",
+          "calc": "if(calc1bs.days_overdue >= 61, calc1bs.days_overdue - 61, if(calc1bs.days_overdue >= 59, 29, if(calc1bs.days_overdue >= 30, calc1bs.days_overdue - 30, max(0, calc1bs.days_overdue))))",
+          "label": "Leftover days",
+          "key": "leftover_days"
+        },
+        {
+          "id": "c4r02ab",
+          "field": "",
+          "op": "at_least",
+          "value": "0",
+          "value2": "",
+          "other": "",
+          "severity": "flag",
+          "calc": "if(calc1bs.days_overdue >= 1, if(calc1bs.days_overdue <= 82, calc3m2.bal_after_m2 * 0.1725 * (max(0, (if(calc1bs.days_overdue >= 61, calc1bs.days_overdue - 61, if(calc1bs.days_overdue >= 59, 29, if(calc1bs.days_overdue >= 30, calc1bs.days_overdue - 30, max(0, calc1bs.days_overdue))))) - 25)) / 365, 0), 0)",
+          "label": "Leftover interest @ 17.25% (to 3 Dec)",
+          "key": "rem_int_1725"
+        },
+        {
+          "id": "c4r03ac",
+          "field": "",
+          "op": "at_least",
+          "value": "0",
+          "value2": "",
+          "other": "",
+          "severity": "flag",
+          "calc": "if(calc1bs.days_overdue >= 1, if(calc1bs.days_overdue <= 82, calc3m2.bal_after_m2 * 0.1875 * (min(if(calc1bs.days_overdue >= 61, calc1bs.days_overdue - 61, if(calc1bs.days_overdue >= 59, 29, if(calc1bs.days_overdue >= 30, calc1bs.days_overdue - 30, max(0, calc1bs.days_overdue)))), 25)) / 365, 0), 0)",
+          "label": "Leftover interest @ 18.75% (from 4 Dec)",
+          "key": "rem_int_1875"
+        },
+        {
+          "id": "c4r04ad",
+          "field": "",
+          "op": "at_least",
+          "value": "0",
+          "value2": "",
+          "other": "",
+          "severity": "flag",
+          "calc": "(calc3m2.bal_after_m2 - zru5n2v.invoice_total) + if(calc1bs.days_overdue >= 1, if(calc1bs.days_overdue <= 82, calc3m2.bal_after_m2 * 0.1725 * (max(0, (if(calc1bs.days_overdue >= 61, calc1bs.days_overdue - 61, if(calc1bs.days_overdue >= 59, 29, if(calc1bs.days_overdue >= 30, calc1bs.days_overdue - 30, max(0, calc1bs.days_overdue))))) - 25)) / 365, 0), 0) + if(calc1bs.days_overdue >= 1, if(calc1bs.days_overdue <= 82, calc3m2.bal_after_m2 * 0.1875 * (min(if(calc1bs.days_overdue >= 61, calc1bs.days_overdue - 61, if(calc1bs.days_overdue >= 59, 29, if(calc1bs.days_overdue >= 30, calc1bs.days_overdue - 30, max(0, calc1bs.days_overdue)))), 25)) / 365, 0), 0)",
+          "label": "Total interest (INR)",
+          "key": "total_interest"
+        }
+      ],
+      "when": null,
+      "after": [
+        "zru5n2v",
+        "calc1bs",
+        "calc2m1",
+        "calc3m2"
+      ]
+    }
+  ],
+  "version": 2
+}

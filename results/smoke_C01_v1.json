@@ -1,0 +1,151 @@
+{
+  "workflow": "PakkaClaim_v1_extract.json",
+  "ranAt": "2026-12-27T10:51:00.662Z",
+  "decision": null,
+  "blocks": [
+    {
+      "id": "z69asfh",
+      "title": "Udyam certificate",
+      "type": "document",
+      "status": "done",
+      "facts": {},
+      "text": "",
+      "note": "Not verified: the model was not asked what kind of document this is.",
+      "error": null
+    },
+    {
+      "id": "b0joxmx",
+      "title": "Fields 1",
+      "type": "extract",
+      "status": "done",
+      "facts": {
+        "supplier_name": "Aarav Precision Components Pvt Ltd",
+        "enterprise_type": "Micro",
+        "major_activity": "Manufacturing",
+        "registration_date": "15/06/2024"
+      },
+      "text": "{\"supplier_name\": \"Aarav Precision Components Pvt Ltd\", \"enterprise_type\": \"Micro\", \"major_activity\": \"Manufacturing\", \"registration_date\": \"15/06/2024\"}",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "if24434",
+      "title": "Purchase order",
+      "type": "document",
+      "status": "done",
+      "facts": {},
+      "text": "",
+      "note": "Not verified: the model was not asked what kind of document this is.",
+      "error": null
+    },
+    {
+      "id": "r55qcc6",
+      "title": "Invoice",
+      "type": "document",
+      "status": "done",
+      "facts": {},
+      "text": "",
+      "note": "Not verified: the model was not asked what kind of document this is.",
+      "error": null
+    },
+    {
+      "id": "qemstfl",
+      "title": "Delivery note",
+      "type": "document",
+      "status": "done",
+      "facts": {},
+      "text": "",
+      "note": "Not verified: the model was not asked what kind of document this is.",
+      "error": null
+    },
+    {
+      "id": "u1fovbf",
+      "title": "Checks 1",
+      "type": "check",
+      "status": "done",
+      "facts": {},
+      "text": "",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "wi75twm",
+      "title": "Fields 2",
+      "type": "extract",
+      "status": "done",
+      "facts": {
+        "po_number": "PO20260101",
+        "buyer_name": "Bharat Industrial Systems Ltd",
+        "supplier_name": "Aarav Precision Components Pvt Ltd",
+        "po_amount": 100000,
+        "payment_terms": "30"
+      },
+      "text": "```json\n{\n  \"po_number\": \"PO-2026-0101\",\n  \"buyer_name\": \"Bharat Industrial Systems Ltd\",\n  \"supplier_name\": \"Aarav Precision Components Pvt Ltd\",\n  \"po_amount\": 100000.0,\n  \"payment_terms\": 30\n}\n```",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "zru5n2v",
+      "title": "Fields 3",
+      "type": "extract",
+      "status": "done",
+      "facts": {
+        "invoice_number": "INV20260101",
+        "po_number": "PO20260101",
+        "buyer_name": "Bharat Industrial Systems Ltd",
+        "supplier_name": "Aarav Precision Components Pvt Ltd",
+        "invoice_date": "28/09/2026",
+        "invoice_total": 100000,
+        "amount_paid": 0
+      },
+      "text": "```json\n{\n  \"invoice_number\": \"INV-2026-0101\",\n  \"po_number\": \"PO-2026-0101\",\n  \"buyer_name\": \"Bharat Industrial Systems Ltd\",\n  \"supplier_name\": \"Aarav Precision Components Pvt Ltd\",\n  \"invoice_date\": \"28/09/2026\",\n  \"invoice_total\": 100000,\n  \"amount_paid\": 0\n}\n```",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "74ywzss",
+      "title": "Fields 4",
+      "type": "extract",
+      "status": "done",
+      "facts": {
+        "po_number": "PO20260101",
+        "delivery_date": "01/10/2026",
+        "receiver_signed": true,
+        "written_objection": "No objection"
+      },
+      "text": "```json\n{\n  \"po_number\": \"PO20260101\",\n  \"delivery_date\": \"01/10/2026\",\n  \"receiver_signed\": true,\n  \"written_objection\": \"No objection\"\n}\n```",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "piapeos",
+      "title": "Checks 2",
+      "type": "check",
+      "status": "done",
+      "facts": {},
+      "text": "",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "wnd37vm",
+      "title": "Checks 3",
+      "type": "check",
+      "status": "done",
+      "facts": {},
+      "text": "",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "7qcfrvu",
+      "title": "Checks 4",
+      "type": "check",
+      "status": "done",
+      "facts": {},
+      "text": "",
+      "note": null,
+      "error": null
+    }
+  ]
+}

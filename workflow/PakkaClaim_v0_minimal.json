@@ -1,0 +1,175 @@
+{
+  "id": "nclpanv",
+  "name": "PakkaClaim_v0_minimal",
+  "blocks": [
+    {
+      "id": "z69asfh",
+      "title": "Udyam certificate",
+      "after": [],
+      "type": "document",
+      "expected": "",
+      "verify": false,
+      "onMismatch": "stop",
+      "sample": null,
+      "fileName": null
+    },
+    {
+      "id": "b0joxmx",
+      "title": "Fields 1",
+      "after": [
+        "z69asfh"
+      ],
+      "type": "extract",
+      "doc": "z69asfh",
+      "pages": {
+        "mode": "first",
+        "list": ""
+      },
+      "fields": [
+        {
+          "key": "",
+          "kind": "str",
+          "hint": ""
+        }
+      ],
+      "when": null
+    },
+    {
+      "id": "if24434",
+      "title": "Purchase order",
+      "after": [],
+      "type": "document",
+      "expected": "",
+      "verify": false,
+      "onMismatch": "stop",
+      "sample": null,
+      "fileName": null
+    },
+    {
+      "id": "r55qcc6",
+      "title": "Invoice",
+      "after": [],
+      "type": "document",
+      "expected": "",
+      "verify": false,
+      "onMismatch": "stop",
+      "sample": null,
+      "fileName": null
+    },
+    {
+      "id": "qemstfl",
+      "title": "Delivery note",
+      "after": [],
+      "type": "document",
+      "expected": "",
+      "verify": false,
+      "onMismatch": "stop",
+      "sample": null,
+      "fileName": null
+    },
+    {
+      "id": "u1fovbf",
+      "type": "check",
+      "title": "Checks 1",
+      "rules": [],
+      "when": null,
+      "after": [
+        "b0joxmx"
+      ]
+    },
+    {
+      "id": "wi75twm",
+      "type": "extract",
+      "title": "Fields 2",
+      "doc": "if24434",
+      "pages": {
+        "mode": "first",
+        "list": ""
+      },
+      "fields": [
+        {
+          "key": "",
+          "kind": "str",
+          "hint": ""
+        }
+      ],
+      "when": null,
+      "after": [
+        "if24434"
+      ]
+    },
+    {
+      "id": "zru5n2v",
+      "type": "extract",
+      "title": "Fields 3",
+      "doc": "r55qcc6",
+      "pages": {
+        "mode": "first",
+        "list": ""
+      },
+      "fields": [
+        {
+          "key": "",
+          "kind": "str",
+          "hint": ""
+        }
+      ],
+      "when": null,
+      "after": [
+        "r55qcc6"
+      ]
+    },
+    {
+      "id": "74ywzss",
+      "type": "extract",
+      "title": "Fields 4",
+      "doc": "qemstfl",
+      "pages": {
+        "mode": "first",
+        "list": ""
+      },
+      "fields": [
+        {
+          "key": "",
+          "kind": "str",
+          "hint": ""
+        }
+      ],
+      "when": null,
+      "after": [
+        "qemstfl"
+      ]
+    },
+    {
+      "id": "piapeos",
+      "type": "check",
+      "title": "Checks 2",
+      "rules": [],
+      "when": null,
+      "after": [
+        "wi75twm"
+      ]
+    },
+    {
+      "id": "wnd37vm",
+      "type": "check",
+      "title": "Checks 3",
+      "rules": [],
+      "when": null,
+      "after": [
+        "zru5n2v"
+      ]
+    },
+    {
+      "id": "7qcfrvu",
+      "type": "check",
+      "title": "Checks 4",
+      "rules": [],
+      "when": null,
+      "after": [
+        "74ywzss"
+      ]
+    }
+  ],
+  "version": 2
+}

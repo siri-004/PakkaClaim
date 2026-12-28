@@ -1,0 +1,21 @@
+case_id,description,expected_decision,expected_pg_status,trigger_rule,layout,credit_days,delivery_date,due_date,days_overdue,invoice_total,amount_paid,m1_interest,m2_interest,rem_int_1725,rem_int_1875,total_interest
+C01,30-day terms (check example),READY_TO_CLAIM,approve,NONE,classic,30,2026-10-01,2026-10-31,58,100000,0,1437.5,0.0,143.82,1302.71,2884.03
+C02,Terms not agreed,READY_TO_CLAIM,approve,NONE,classic,15,2026-10-01,2026-10-16,73,100000,0,1437.5,1513.11,0.0,634.63,3585.24
+C03,"45-day terms, different layout",READY_TO_CLAIM,approve,NONE,alt,45,2026-10-01,2026-11-15,43,100000,0,1487.5,0.0,0.0,677.74,2165.24
+C04,"60-day terms, capped to 45",READY_TO_CLAIM,approve,NONE,classic,45,2026-10-01,2026-11-15,43,100000,0,1487.5,0.0,0.0,677.74,2165.24
+C05,"Phone photo, Hindi-English delivery note",READY_TO_CLAIM,approve,NONE,classic+photo,30,2026-10-01,2026-10-31,58,100000,0,1437.5,0.0,143.82,1302.71,2884.03
+C06,Medium enterprise,NOT_ELIGIBLE,reject,R2: enterprise_type == Medium,classic,30,2026-10-01,2026-10-31,58,100000,0,,,,,
+C07,Trader,NOT_ELIGIBLE,reject,R2: major_activity == Trading,classic,30,2026-10-01,2026-10-31,58,100000,0,,,,,
+C08,Registered after invoice,NOT_ELIGIBLE,reject,R2: registration_date > invoice_date,classic,30,2026-10-01,2026-10-31,58,100000,0,,,,,
+C09,"Medium, different layout",NOT_ELIGIBLE,reject,R2: enterprise_type == Medium,alt,30,2026-10-01,2026-10-31,58,100000,0,,,,,
+C10,"Trader, phone photo",NOT_ELIGIBLE,reject,R2: major_activity == Trading,classic+photo,30,2026-10-01,2026-10-31,58,100000,0,,,,,
+C11,Delivery date missing,FIX_DOCUMENTS,refer,R1: delivery_date empty,classic,30,,,,100000,0,,,,,
+C12,Signature missing,FIX_DOCUMENTS,refer,R1: receiver_signed == No,classic,30,2026-10-01,2026-10-31,58,100000,0,,,,,
+C13,Wrong PO number,FIX_DOCUMENTS,refer,R3: po_number mismatch,classic,30,2026-10-01,2026-10-31,58,100000,0,,,,,
+C14,Wrong buyer,FIX_DOCUMENTS,refer,R3: buyer_name mismatch,classic,30,2026-10-01,2026-10-31,58,100000,0,,,,,
+C15,Amount mismatch,FIX_DOCUMENTS,refer,R3: |po_amount - invoice_total| > 1,classic,30,2026-10-01,2026-10-31,58,105000,0,,,,,
+C16,Written objection,HUMAN_REVIEW,refer,R4: written_objection != No objection,classic,30,2026-10-01,2026-10-31,58,100000,0,,,,,
+C17,Part payment,HUMAN_REVIEW,refer,R4: amount_paid > 0 (part payment),classic,30,2026-10-01,2026-10-31,58,100000,25000,,,,,
+C18,Fully paid,HUMAN_REVIEW,refer,R4: amount_paid >= invoice_total,classic,30,2026-10-01,2026-10-31,58,100000,100000,,,,,
+C19,Not yet due,HUMAN_REVIEW,refer,R4: due_date >= 2026-12-28,classic,30,2026-12-05,2027-01-04,0,100000,0,,,,,
+C20,Due before 7 October 2026,HUMAN_REVIEW,refer,R4: due_date < 2026-10-07,classic,30,2026-09-01,2026-10-01,88,100000,0,,,,,
